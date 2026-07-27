@@ -1,0 +1,44 @@
+.vu-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vu-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+}
+
+.vu-bar {
+  --lit: 0;
+  width: 5px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--line);
+  opacity: calc(0.35 + var(--lit) * 0.65);
+  transition: opacity 70ms linear;
+}
+
+.vu-meter[data-active='true'] .vu-bar[data-zone='cool'] {
+  background: color-mix(in srgb, var(--ok) calc(var(--lit) * 100%), var(--line));
+}
+.vu-meter[data-active='true'] .vu-bar[data-zone='warm'] {
+  background: color-mix(in srgb, var(--brass) calc(var(--lit) * 100%), var(--line));
+}
+.vu-meter[data-active='true'] .vu-bar[data-zone='hot'] {
+  background: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), var(--line));
+}
+
+.vu-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+.vu-meter[data-active='true'] .vu-label {
+  color: var(--ink-soft);
+}
