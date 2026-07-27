@@ -1,0 +1,11 @@
+pipecat-ai[webrtc,groq,whisper,silero]
+edge-tts
+av
+python-dotenv
+uvicorn[standard]
+fastapi
+langgraph
+mcp
+langchain-mcp-adapters
+langchain-groq
+chromadb
